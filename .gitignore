@@ -1,0 +1,81 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Symbolication related
+app.*.symbols
+
+# Environment variables & secrets
+.env
+*.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+key.properties
+*.keystore
+*.jks
+*firebase-adminsdk*.json
+*serviceAccount*.json
+*.pem
+*.p12
+
+# Firebase configuration & API keys
+lib/firebase_options.dart
+lib/core/config/firebase/firebase_options.dart
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+macos/Runner/GoogleService-Info.plist
+firebase.json
+
+# Firestore rules, internal plans & backup/temp files
+firestore.rules
+firestore_security_rules_returns.rules
+SAFE_FIRESTORE_RULES.txt
+PILOT_PLAN.md
+customer_shop_backup.txt
+
+# Node / Backend
+node_modules/
+**/node_modules/
+npm-debug.log*
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/build/
+/android/app/debug
+/android/app/profile
+/android/app/release

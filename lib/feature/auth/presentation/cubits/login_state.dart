@@ -1,0 +1,92 @@
+import 'package:equatable/equatable.dart';
+
+abstract class LoginState extends Equatable {
+  const LoginState();
+
+  @override
+  List<Object?> get props => [];
+}
+
+class LoginInitial extends LoginState {
+  final String email;
+  final String password;
+
+  const LoginInitial({
+    this.email = '',
+    this.password = '',
+  });
+
+  LoginInitial copyWith({
+    String? email,
+    String? password,
+  }) {
+    return LoginInitial(
+      email: email ?? this.email,
+      password: password ?? this.password,
+    );
+  }
+
+  @override
+  List<Object?> get props => [email, password];
+}
+
+class LoginLoading extends LoginState {
+  final String email;
+  
+
+  const LoginLoading({
+    required this.email,
+   
+  });
+
+  @override
+  List<Object?> get props => [email];
+}
+
+class LoginSuccess extends LoginState {
+  final String email;
+  final String message;
+  final bool isAdmin; // ✅ new
+
+  const LoginSuccess({
+    required this.email,
+    this.message = 'Login successful',
+    this.isAdmin = false, // default normal user
+  });
+
+  @override
+  List<Object?> get props => [email, message, isAdmin];
+}
+
+
+class LoginError extends LoginState {
+  final String email;
+  final String password;
+  final String errorMessage;
+
+  const LoginError({
+    required this.email,
+    required this.password,
+    required this.errorMessage,
+  });
+
+  @override
+  List<Object?> get props => [email, password, errorMessage];
+}
+
+class LoginValidationError extends LoginState {
+  final String email;
+  final String password;
+  final String? emailError;
+  final String? passwordError;
+
+  const LoginValidationError({
+    required this.email,
+    required this.password,
+    this.emailError,
+    this.passwordError,
+  });
+
+  @override
+  List<Object?> get props => [email, password, emailError, passwordError];
+}
